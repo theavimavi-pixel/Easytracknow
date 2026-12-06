@@ -9,8 +9,8 @@ var CONFIG = {
   EST_MAX_MIN: 120    // ESTIMATED data older than 2 h downgrades to LAST UPDATED
 };
 
-/* =========================================================================
-   2. Auto-Injected Styles & 3-Second Adaptive Splash Screen
+   /* =========================================================================
+   2. Auto-Injected Styles & 3-Second Splash Screen
    ========================================================================= */
 (function setupAppEnhancements() {
   var fontLink = document.createElement("link");
@@ -38,7 +38,7 @@ var CONFIG = {
     "  background: #ffffff !important; border: none !important; box-shadow: none !important; outline: none !important;" +
     "  width: 100% !important; max-width: 100% !important; min-height: 100dvh !important;" +
     "  display: flex !important; flex-direction: column !important; box-sizing: border-box !important;" +
-    "  padding: 16px 14px 12px !important; margin: 0 !important;" +
+    "  padding: 16px 14px 85px !important; margin: 0 !important;" +
     "}" +
     /* Cards, Boxes & Clear Borders */
     ".card, .card-link, .recent-card, .search-bar {" +
@@ -53,14 +53,12 @@ var CONFIG = {
     ".search-bar input { background: transparent !important; border: none !important; }" +
     ".home-heading strong, .section-title, .recent-title strong, h1, h2, strong { color: #0f172a !important; }" +
     ".recent-card p { color: #475569 !important; }" +
-    /* Metro Lines Accordion & Station Chips (White mode readable) */
+    /* Metro Lines Accordion & Station Chips */
     ".metro-line-group {" +
     "  background: #ffffff !important; color: #0f172a !important;" +
     "  border: 1.5px solid #cbd5e1 !important; border-radius: 12px !important; overflow: hidden !important;" +
     "}" +
-    ".metro-line-group summary {" +
-    "  background: #f8fafc !important; color: #0f172a !important;" +
-    "}" +
+    ".metro-line-group summary { background: #f8fafc !important; color: #0f172a !important; }" +
     ".metro-line-group summary strong { color: #0f172a !important; }" +
     ".metro-line-group summary .muted { color: #475569 !important; }" +
     ".metro-station-chips { background: #ffffff !important; }" +
@@ -86,8 +84,14 @@ var CONFIG = {
     ".sp-item.is-active, .sp-item:hover { background: #e0f2fe !important; color: #0369a1 !important; }" +
     ".sp-empty, .sp-more { background: #f8fafc !important; color: #475569 !important; }" +
     ".sp-clear { color: #475569 !important; }" +
-    /* Bottom navigation bar always bright & visible */
-    ".home-nav { margin-top: auto !important; background: #ffffff !important; border-top: 1.5px solid #cbd5e1 !important; padding-top: 10px !important; }" +
+    /* FIX: Home bottom bar ab full-screen edge-to-edge rahega (About page jaisa) */
+    ".home-nav {" +
+    "  position: fixed !important; bottom: 0 !important; left: 0 !important; right: 0 !important;" +
+    "  width: 100% !important; max-width: 100% !important; z-index: 50 !important;" +
+    "  background: #ffffff !important; border-top: 1.5px solid #cbd5e1 !important;" +
+    "  padding: 12px 0 !important; margin: 0 !important; border-radius: 0 !important;" +
+    "  display: flex !important; justify-content: space-around !important; align-items: center !important;" +
+    "}" +
     ".tabs { background: #ffffff !important; border-top: 1.5px solid #cbd5e1 !important; }" +
     ".tabs a { opacity: 1 !important; }" +
     ".tabs a[data-tab='home'], .tabs a[data-tab='home'] svg { color: #0284c7 !important; stroke: #0284c7 !important; }" +
@@ -105,7 +109,7 @@ var CONFIG = {
     "}" +
     ".etn-zoom-btn:active { transform: scale(0.92); background: #2563eb !important; }" +
     ".etn-zoom-btn svg { display: block !important; stroke: #ffffff !important; }" +
-    /* 3-Second Splash Screen (Light Mode) */
+    /* FIX: 3-Second Splash Screen (Light & Force-Dark dono me saaf chamkega) */
     ".app-splash-overlay {" +
     "  position: fixed; inset: 0; z-index: 999999; display: flex; align-items: center; justify-content: center;" +
     "  background: #ffffff !important;" +
@@ -116,8 +120,8 @@ var CONFIG = {
     ".splash-brand {" +
     "  font-family: 'Dancing Script', 'Brush Script MT', 'Segoe Script', cursive;" +
     "  font-size: 3.3rem; font-weight: 700; line-height: 1.15; margin-bottom: 12px;" +
-    "  background: linear-gradient(135deg, #0f172a 0%, #0284c7 100%);" +
-    "  -webkit-background-clip: text; -webkit-text-fill-color: transparent;" +
+    "  color: #0ea5e9 !important; -webkit-text-fill-color: #0ea5e9 !important;" +
+    "  text-shadow: 0 2px 14px rgba(14, 165, 233, 0.35) !important;" +
     "}" +
     ".splash-sub {" +
     "  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;" +
@@ -127,20 +131,8 @@ var CONFIG = {
     ".splash-flag-sm { font-size: 1rem; line-height: 1; }" +
     ".splash-pulse-dots { display: flex; justify-content: center; gap: 7px; }" +
     ".splash-pulse-dots span { width: 6px; height: 6px; border-radius: 50%; background: #ff9933; animation: splashDot 1s infinite alternate; }" +
-    ".splash-pulse-dots span:nth-child(2) { animation-delay: 0.2s; background: #0284c7; }" +
+    ".splash-pulse-dots span:nth-child(2) { animation-delay: 0.2s; background: #0ea5e9; }" +
     ".splash-pulse-dots span:nth-child(3) { animation-delay: 0.4s; background: #138808; }" +
-    /* 3-Second Splash Screen (Dark Mode Glow) */
-    "@media (prefers-color-scheme: dark) {" +
-    "  .app-splash-overlay {" +
-    "    background: radial-gradient(circle at 50% 40%, rgba(56, 189, 248, 0.28) 0%, #090d14 70%) !important;" +
-    "  }" +
-    "  .splash-brand {" +
-    "    background: none !important; -webkit-background-clip: initial !important;" +
-    "    -webkit-text-fill-color: #ffffff !important; color: #ffffff !important;" +
-    "    text-shadow: 0 0 18px rgba(56, 189, 248, 0.9), 0 0 36px rgba(14, 165, 233, 0.6) !important;" +
-    "  }" +
-    "  .splash-sub { color: #f8fafc !important; }" +
-    "}" +
     "@keyframes splashZoom { 0% { transform: scale(0.9); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }" +
     "@keyframes splashDot { 0% { transform: scale(0.6); opacity: 0.3; } 100% { transform: scale(1.3); opacity: 1; } }";
   document.head.appendChild(style);
@@ -173,6 +165,7 @@ var CONFIG = {
     attachSplash();
   }
 })();
+
 
 /* =========================================================================
    3. Delhi Metro Network Data & Demo Trains
