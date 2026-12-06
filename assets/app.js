@@ -10,9 +10,15 @@ var CONFIG = {
 };
 
 /* =========================================================================
-   2. Auto-Injected Styles & 3-Second Adaptive Splash Screen
+   2. Auto-Injected Styles & 3-Second White Splash Screen
    ========================================================================= */
 (function setupAppEnhancements() {
+  // Browser ko force-dark inversion se rokne ke liye
+  var metaColor = document.createElement("meta");
+  metaColor.name = "color-scheme";
+  metaColor.content = "light only";
+  document.head.appendChild(metaColor);
+
   // Cursive font load (Dancing Script) for EasyTrackNow
   var fontLink = document.createElement("link");
   fontLink.rel = "stylesheet";
@@ -22,18 +28,64 @@ var CONFIG = {
   var style = document.createElement("style");
   style.id = "etn-custom-style";
   style.textContent = "" +
-    /* Force clean white background for the main app */
-    "html, body, #view, .home-panel {" +
+    ":root, html, body { color-scheme: light only !important; }" +
+    /* Full-screen clean white layout */
+    "html, body {" +
     "  background: #ffffff !important; background-color: #ffffff !important; color: #0f172a !important;" +
+    "  width: 100% !important; min-height: 100dvh !important; margin: 0 !important; padding: 0 !important;" +
     "}" +
-    ".card, .card-link, .recent-card, .search-bar, .home-nav, .tabs {" +
-    "  background: #f8fafc !important; color: #0f172a !important;" +
+    "main, #view {" +
+    "  background: #ffffff !important; color: #0f172a !important;" +
+    "  width: 100% !important; max-width: 100% !important; min-height: 100dvh !important; box-sizing: border-box !important;" +
     "}" +
-    ".home-panel, .search-bar, .recent-card { border: none !important; box-shadow: none !important; outline: none !important; }" +
+    ".home-panel {" +
+    "  background: #ffffff !important; border: none !important; box-shadow: none !important; outline: none !important;" +
+    "  width: 100% !important; max-width: 100% !important; min-height: 100dvh !important;" +
+    "  display: flex !important; flex-direction: column !important; box-sizing: border-box !important;" +
+    "  padding: 16px 16px 12px !important; margin: 0 !important;" +
+    "}" +
+    /* Clear visible borders on all boxes/cards */
+    ".card, .card-link, .recent-card, .search-bar {" +
+    "  background: #ffffff !important; color: #0f172a !important;" +
+    "  border: 1.5px solid #cbd5e1 !important; border-radius: 14px !important; box-shadow: none !important;" +
+    "}" +
+    ".mode-tile { border-width: 1.5px !important; border-style: solid !important; }" +
     ".muted { color: #475569 !important; }" +
-    ".search-bar input, .sp-input, .metro-search-input { color: #0f172a !important; background: transparent !important; }" +
+    ".search-bar input, .sp-input, .metro-search-input {" +
+    "  color: #0f172a !important; background: #ffffff !important; border-color: #cbd5e1 !important;" +
+    "}" +
+    ".search-bar input { background: transparent !important; }" +
     ".home-heading strong, .section-title, .recent-title strong, h1, h2, strong { color: #0f172a !important; }" +
     ".recent-card p { color: #475569 !important; }" +
+    /* Metro Station Dropdown List (White background + Dark readable text) */
+    ".sp-list {" +
+    "  background: #ffffff !important; background-color: #ffffff !important;" +
+    "  border: 1.5px solid #cbd5e1 !important; border-radius: 12px !important;" +
+    "  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.14) !important;" +
+    "}" +
+    ".sp-item {" +
+    "  background: #ffffff !important; color: #0f172a !important;" +
+    "  border-bottom: 1px solid #f1f5f9 !important;" +
+    "}" +
+    ".sp-item .sp-name { color: #0f172a !important; font-weight: 500 !important; }" +
+    ".sp-item.is-active, .sp-item:hover { background: #e0f2fe !important; color: #0369a1 !important; }" +
+    ".sp-empty, .sp-more { background: #f8fafc !important; color: #475569 !important; }" +
+    ".sp-clear { color: #475569 !important; }" +
+    /* Bottom navigation bar (.tabs & .home-nav) always bright & visible */
+    ".home-nav {" +
+    "  margin-top: auto !important; background: #ffffff !important;" +
+    "  border-top: 1.5px solid #cbd5e1 !important; padding-top: 10px !important;" +
+    "}" +
+    ".tabs {" +
+    "  background: #ffffff !important; background-color: #ffffff !important;" +
+    "  border-top: 1.5px solid #cbd5e1 !important;" +
+    "}" +
+    ".tabs a { opacity: 1 !important; color: #334155 !important; }" +
+    ".tabs a[data-tab='home'], .tabs a[data-tab='home'] svg { color: #0284c7 !important; stroke: #0284c7 !important; }" +
+    ".tabs a[data-tab='metro'], .tabs a[data-tab='metro'] svg { color: #059669 !important; stroke: #059669 !important; }" +
+    ".tabs a[data-tab='saved'], .tabs a[data-tab='saved'] svg { color: #d97706 !important; stroke: #d97706 !important; }" +
+    ".tabs a[data-tab='info'], .tabs a[data-tab='info'] svg { color: #7c3aed !important; stroke: #7c3aed !important; }" +
+    ".tabs svg, .home-nav svg { opacity: 1 !important; }" +
     /* Crisp high-contrast Map Zoom Buttons */
     ".etn-zoom-btn {" +
     "  width: 44px !important; height: 44px !important; min-width: 44px !important; min-height: 44px !important;" +
@@ -44,7 +96,7 @@ var CONFIG = {
     "}" +
     ".etn-zoom-btn:active { transform: scale(0.92); background: #2563eb !important; }" +
     ".etn-zoom-btn svg { display: block !important; stroke: #ffffff !important; }" +
-    /* 3-Second Splash Screen (Light Mode Default) */
+    /* 3-Second Splash Screen */
     ".app-splash-overlay {" +
     "  position: fixed; inset: 0; z-index: 999999; display: flex; align-items: center; justify-content: center;" +
     "  background: #ffffff !important;" +
@@ -68,18 +120,6 @@ var CONFIG = {
     ".splash-pulse-dots span { width: 6px; height: 6px; border-radius: 50%; background: #ff9933; animation: splashDot 1s infinite alternate; }" +
     ".splash-pulse-dots span:nth-child(2) { animation-delay: 0.2s; background: #0284c7; }" +
     ".splash-pulse-dots span:nth-child(3) { animation-delay: 0.4s; background: #138808; }" +
-    /* Dark Mode Splash Screen Glow */
-    "@media (prefers-color-scheme: dark) {" +
-    "  .app-splash-overlay {" +
-    "    background: radial-gradient(circle at 50% 35%, rgba(56, 189, 248, 0.22) 0%, transparent 60%), #090d14 !important;" +
-    "  }" +
-    "  .splash-brand {" +
-    "    background: linear-gradient(135deg, #ffffff 0%, #38bdf8 55%, #818cf8 100%) !important;" +
-    "    -webkit-background-clip: text !important; -webkit-text-fill-color: transparent !important;" +
-    "    filter: drop-shadow(0 0 18px rgba(56, 189, 248, 0.55));" +
-    "  }" +
-    "  .splash-sub { color: #e2e8f0 !important; }" +
-    "}" +
     "@keyframes splashZoom { 0% { transform: scale(0.9); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }" +
     "@keyframes splashDot { 0% { transform: scale(0.6); opacity: 0.3; } 100% { transform: scale(1.3); opacity: 1; } }";
   document.head.appendChild(style);
@@ -1051,7 +1091,7 @@ function screenHome(view) {
     '<section class="home-panel">' +
       '<div class="home-heading">' +
         '<strong>Easy Track Now</strong>' +
-        '<a class="home-bell" href="#/info" aria-label="Notifications" style="color:#f59e0b;background:rgba(245,158,11,0.12);padding:6px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;">' +
+        '<a class="home-bell" href="#/info" aria-label="Notifications" style="color:#f59e0b;background:rgba(245,158,11,0.12);border:1.5px solid rgba(245,158,11,0.35);padding:6px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;">' +
           '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M10 21h4"/></svg>' +
         '</a>' +
       '</div>' +
@@ -1064,7 +1104,7 @@ function screenHome(view) {
 
       '<div class="mode-grid">' +
         '<!-- Train Icon: Split windshield -->' +
-        '<button type="button" class="mode-tile" data-mode="train" style="background:rgba(14,165,233,0.1);border-color:rgba(14,165,233,0.25);">' +
+        '<button type="button" class="mode-tile" data-mode="train" style="background:rgba(14,165,233,0.1);border-color:rgba(14,165,233,0.35);">' +
           '<div style="color:#0284c7;display:flex;align-items:center;justify-content:center;margin-bottom:4px;">' +
             '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">' +
               '<rect x="5" y="3" width="14" height="15" rx="3.5"/>' +
@@ -1074,7 +1114,7 @@ function screenHome(view) {
           '<span style="color:#0369a1;font-weight:600;">Train</span>' +
         '</button>' +
 
-        '<button type="button" class="mode-tile" data-mode="bus" style="background:rgba(245,158,11,0.1);border-color:rgba(245,158,11,0.25);">' +
+        '<button type="button" class="mode-tile" data-mode="bus" style="background:rgba(245,158,11,0.1);border-color:rgba(245,158,11,0.35);">' +
           '<div style="color:#d97706;display:flex;align-items:center;justify-content:center;margin-bottom:4px;">' +
             '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="16" rx="3"/><path d="M3 10h18M7 19v2m10-2v2M7 14h.01M17 14h.01"/><path d="M7 6h10"/></svg>' +
           '</div>' +
@@ -1082,7 +1122,7 @@ function screenHome(view) {
         '</button>' +
 
         '<!-- Metro Icon: Same shape as Train, single windshield (no center division) -->' +
-        '<a class="mode-tile" href="#/metro" style="background:rgba(16,185,129,0.1);border-color:rgba(16,185,129,0.25);text-decoration:none;">' +
+        '<a class="mode-tile" href="#/metro" style="background:rgba(16,185,129,0.1);border-color:rgba(16,185,129,0.35);text-decoration:none;">' +
           '<div style="color:#059669;display:flex;align-items:center;justify-content:center;margin-bottom:4px;">' +
             '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">' +
               '<rect x="5" y="3" width="14" height="15" rx="3.5"/>' +
@@ -1092,7 +1132,7 @@ function screenHome(view) {
           '<span style="color:#047857;font-weight:600;">Metro</span>' +
         '</a>' +
 
-        '<button type="button" class="mode-tile" data-mode="flight" style="background:rgba(139,92,246,0.1);border-color:rgba(139,92,246,0.25);">' +
+        '<button type="button" class="mode-tile" data-mode="flight" style="background:rgba(139,92,246,0.1);border-color:rgba(139,92,246,0.35);">' +
           '<div style="color:#7c3aed;display:flex;align-items:center;justify-content:center;margin-bottom:4px;">' +
             '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m2 16 8-4-5-8 2-1 8 7 5-2c2-1 3 1 1 3l-7 5-2 6-2 1v-6l-6 1z"/></svg>' +
           '</div>' +
@@ -1142,7 +1182,7 @@ function screenHome(view) {
           '<strong>' + esc(r.label) + '</strong></div><p>Tap to see the latest running status</p></a>';
       }).join("");
     } else if (State.mode === "LIVE") {
-      rec.innerHTML = '<div class="card muted" style="border:none;">Trains you look up will appear here. Try a train number such as <strong>12919</strong>.</div>';
+      rec.innerHTML = '<div class="card muted">Trains you look up will appear here. Try a train number such as <strong>12919</strong>.</div>';
     } else {
       rec.innerHTML = DEMO_RECENT_CARD;
     }
@@ -1164,7 +1204,7 @@ function screenHome(view) {
       return;
     }
     btn.disabled = true;
-    resultsEl.innerHTML = '<div class="card muted" style="border:none;">Searching&hellip;</div>';
+    resultsEl.innerHTML = '<div class="card muted">Searching&hellip;</div>';
 
     Api.search(q).then(function (data) {
       var html = renderResultsHtml(data);
@@ -1195,14 +1235,14 @@ function screenHome(view) {
       var mode = tile.getAttribute("data-mode");
       if (mode === "train") {
         if (State.mode === "LIVE") {
-          resultsEl.innerHTML = '<div class="card muted" style="border:none;">Enter a train number, for example <strong>12919</strong>, in the search box above.</div>';
+          resultsEl.innerHTML = '<div class="card muted">Enter a train number, for example <strong>12919</strong>, in the search box above.</div>';
           input.focus();
         } else {
           input.value = "90001";
           runSearch();
         }
       } else {
-        resultsEl.innerHTML = '<div class="card muted" style="border:none;">' + esc(mode.charAt(0).toUpperCase() + mode.slice(1)) + ' live feeds are coming soon. Try searching a train number or Delhi Metro station above.</div>';
+        resultsEl.innerHTML = '<div class="card muted">' + esc(mode.charAt(0).toUpperCase() + mode.slice(1)) + ' live feeds are coming soon. Try searching a train number or Delhi Metro station above.</div>';
       }
     });
   });
@@ -1928,4 +1968,4 @@ window.addEventListener("hashchange", route);
 window.addEventListener("DOMContentLoaded", route);
 if (document.readyState !== "loading") {
   route();
-}
+       }
