@@ -1,0 +1,6 @@
+# Local development only. Copy this file to `.dev.vars` (git-ignored) and run:
+#   npx wrangler dev
+# In production, set these in the Cloudflare dashboard instead (see README).
+RAILRADAR_API_KEY=rr_live_replace_me
+# Optional override; defaults to https://api.railradar.in/v1
+# RAILRADAR_API_BASE=https://api.railradar.in/v1

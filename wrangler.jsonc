@@ -1,0 +1,15 @@
+{
+  // IMPORTANT: "name" must match the name of your Worker in the Cloudflare dashboard.
+  "name": "easytracknow",
+  "main": "worker.js",
+  "compatibility_date": "2026-06-01",
+  // Keep variables/secrets you add in the dashboard when deploying from Git.
+  "keep_vars": true,
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    // Only /api/* runs the Worker; everything else is served as a static file.
+    "run_worker_first": ["/api/*"]
+  },
+  "observability": { "enabled": true }
+}

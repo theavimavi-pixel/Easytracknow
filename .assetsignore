@@ -1,0 +1,18 @@
+# Files that must NOT be uploaded as public static assets
+.assetsignore
+.git
+.gitignore
+.npmrc
+.dev.vars
+.dev.vars.*
+.env
+.env.*
+.wrangler
+node_modules
+public
+tests
+worker.js
+wrangler.jsonc
+package.json
+package-lock.json
+README.md
