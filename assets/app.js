@@ -10,16 +10,29 @@ var CONFIG = {
 };
 
 /* =========================================================================
-   2. Splash Screen Controller (3 Seconds: 🇮🇳 Made by Indian for Bharat)
+   2. Auto-Injected Styles (Splash Screen + Border Cleanup + Crisp Zoom Btns)
    ========================================================================= */
-(function setupSplashScreen() {
+(function setupAppEnhancements() {
   var style = document.createElement("style");
-  style.id = "splash-style";
+  style.id = "etn-custom-style";
   style.textContent = "" +
+    /* Remove main page borders */
+    ".home-panel, .search-bar, .recent-card { border: none !important; box-shadow: none !important; outline: none !important; }" +
+    /* Crisp high-contrast Map Zoom Buttons */
+    ".etn-zoom-btn {" +
+    "  width: 44px !important; height: 44px !important; min-width: 44px !important; min-height: 44px !important;" +
+    "  border-radius: 10px !important; border: 1.5px solid rgba(255,255,255,0.35) !important;" +
+    "  background: #111827 !important; color: #ffffff !important; padding: 0 !important; margin: 0 !important;" +
+    "  display: flex !important; align-items: center !important; justify-content: center !important;" +
+    "  cursor: pointer !important; box-shadow: 0 4px 14px rgba(0,0,0,0.55) !important; opacity: 1 !important;" +
+    "}" +
+    ".etn-zoom-btn:active { transform: scale(0.92); background: #2563eb !important; }" +
+    ".etn-zoom-btn svg { display: block !important; stroke: #ffffff !important; }" +
+    /* 3-Second Bharat Splash Screen */
     ".app-splash-overlay {" +
     "  position: fixed; inset: 0; z-index: 999999; display: flex; align-items: center; justify-content: center;" +
-    "  background: radial-gradient(circle at 50% 20%, rgba(255, 153, 51, 0.16) 0%, transparent 55%)," +
-    "              radial-gradient(circle at 50% 80%, rgba(19, 136, 8, 0.16) 0%, transparent 55%)," +
+    "  background: radial-gradient(circle at 50% 20%, rgba(255, 153, 51, 0.18) 0%, transparent 55%)," +
+    "              radial-gradient(circle at 50% 80%, rgba(19, 136, 8, 0.18) 0%, transparent 55%)," +
     "              #090d14;" +
     "  opacity: 1; visibility: visible; transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.6s;" +
     "}" +
@@ -1003,7 +1016,7 @@ function screenHome(view) {
   document.title = "Easy Track Now";
 
   view.innerHTML =
-    '<section class="home-panel" style="border:none;box-shadow:none;">' +
+    '<section class="home-panel">' +
       '<div class="home-heading">' +
         '<strong>Easy Track Now</strong>' +
         '<a class="home-bell" href="#/info" aria-label="Notifications" style="color:#f59e0b;background:rgba(245,158,11,0.12);padding:6px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;">' +
@@ -1011,14 +1024,14 @@ function screenHome(view) {
         '</a>' +
       '</div>' +
 
-      '<form id="searchForm" class="search-bar" autocomplete="off" style="border:none;">' +
+      '<form id="searchForm" class="search-bar" autocomplete="off">' +
         '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>' +
         '<input id="q" type="search" placeholder="Search train, bus, metro, flight..." value="' + esc(State.lastQuery) + '" aria-label="Search transport" />' +
         '<button id="go" type="submit" class="search-submit" aria-label="Search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m5 12 14 0M13 6l6 6-6 6"/></svg></button>' +
       '</form>' +
 
       '<div class="mode-grid">' +
-        '<!-- Train Icon: Classic rail front with tracks -->' +
+        '<!-- Train Icon: Split windshield -->' +
         '<button type="button" class="mode-tile" data-mode="train" style="background:rgba(14,165,233,0.08);border-color:rgba(14,165,233,0.25);">' +
           '<div style="color:#0ea5e9;display:flex;align-items:center;justify-content:center;margin-bottom:4px;">' +
             '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">' +
@@ -1036,13 +1049,12 @@ function screenHome(view) {
           '<span style="color:#fbbf24;font-weight:600;">Bus</span>' +
         '</button>' +
 
-        '<!-- Metro Icon: Matching rail silhouette, sleeker rounded front + overhead pantograph -->' +
+        '<!-- Metro Icon: Same shape as Train, single windshield (no center division) -->' +
         '<a class="mode-tile" href="#/metro" style="background:rgba(16,185,129,0.08);border-color:rgba(16,185,129,0.25);text-decoration:none;">' +
           '<div style="color:#10b981;display:flex;align-items:center;justify-content:center;margin-bottom:4px;">' +
             '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">' +
-              '<path d="M9 2h6M12 2v2"/>' +
-              '<rect x="5" y="4" width="14" height="15" rx="6"/>' +
-              '<path d="M5.5 11h13M9 15h6M8 19l-1.5 3m9.5-3 1.5 3"/>' +
+              '<rect x="5" y="3" width="14" height="15" rx="3.5"/>' +
+              '<path d="M5 10h14M8.5 14.5h.01M15.5 14.5h.01M8 18l-2 4m10-4 2 4M7 20h10"/>' +
             '</svg>' +
           '</div>' +
           '<span style="color:#34d399;font-weight:600;">Metro</span>' +
@@ -1060,7 +1072,7 @@ function screenHome(view) {
       '<h2 class="section-title">Recent searches</h2>' +
       '<div id="recents"></div>' +
 
-      '<a class="recent-card" href="#/metro" style="border:none;">' +
+      '<a class="recent-card" href="#/metro">' +
         '<div class="recent-title">' +
           '<span class="recent-icon" style="color:#10b981;background:rgba(16,185,129,0.12);padding:6px;border-radius:8px;display:inline-flex;">' +
             '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>' +
@@ -1081,7 +1093,7 @@ function screenHome(view) {
     '</section>';
 
   var TRAIN_ICON = '<span class="recent-icon" style="color:#0ea5e9;background:rgba(14,165,233,0.12);padding:6px;border-radius:8px;display:inline-flex;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="15" rx="3.5"/><path d="M5 10h14M12 3v7M8.5 14.5h.01M15.5 14.5h.01M8 18l-2 4m10-4 2 4"/></svg></span>';
-  var DEMO_RECENT_CARD = '<a class="recent-card" href="#/train/90001" style="border:none;"><div class="recent-title">' + TRAIN_ICON + '<strong>Train running status</strong><span class="badge b-sched">SCHEDULED</span></div><p>Current status · Next station · Delay · Route</p></a>';
+  var DEMO_RECENT_CARD = '<a class="recent-card" href="#/train/90001"><div class="recent-title">' + TRAIN_ICON + '<strong>Train running status</strong><span class="badge b-sched">SCHEDULED</span></div><p>Current status · Next station · Delay · Route</p></a>';
 
   function paintHome() {
     var note = document.getElementById("modeNote");
@@ -1094,7 +1106,7 @@ function screenHome(view) {
     });
     if (recents.length) {
       rec.innerHTML = recents.slice(0, 3).map(function (r) {
-        return '<a class="recent-card" href="' + esc(r.href) + '" style="border:none;"><div class="recent-title">' + TRAIN_ICON +
+        return '<a class="recent-card" href="' + esc(r.href) + '"><div class="recent-title">' + TRAIN_ICON +
           '<strong>' + esc(r.label) + '</strong></div><p>Tap to see the latest running status</p></a>';
       }).join("");
     } else if (State.mode === "LIVE") {
@@ -1500,7 +1512,6 @@ function initMetroZoomViewer(containerId, layerId) {
     return Math.hypot(dx, dy);
   }
 
-  // Mobile Touch: 1-finger drag + 2-finger pinch zoom
   container.addEventListener("touchstart", function (e) {
     if (e.touches.length === 1) {
       isPanning = true;
@@ -1539,7 +1550,6 @@ function initMetroZoomViewer(containerId, layerId) {
     }
   });
 
-  // Desktop Mouse Drag & Wheel Zoom
   container.addEventListener("mousedown", function (e) {
     isPanning = true;
     startX = e.clientX - pointX;
@@ -1601,7 +1611,6 @@ function screenMetroMap(view) {
     '<div class="row-between" style="margin-bottom:10px;">' +
       '<a href="#/metro" class="btn" style="padding:6px 12px;">&larr; Back</a>' +
       '<strong style="font-size:1rem;">Delhi Metro Network Map</strong>' +
-      '<span class="badge b-live">PINCH ZOOM</span>' +
     '</div>' +
     '<div id="metroViewerBox" style="position:relative;width:100%;height:calc(100vh - 150px);min-height:480px;background:#0d1016;border-radius:14px;overflow:hidden;touch-action:none;user-select:none;">' +
       '<div style="width:100%;height:100%;cursor:grab;position:relative;overflow:hidden;">' +
@@ -1609,10 +1618,16 @@ function screenMetroMap(view) {
           '<img src="assets/dmrc-map-official.png" alt="DMRC Delhi Metro Network Map" style="width:100%;height:auto;max-width:none;display:block;pointer-events:none;" />' +
         '</div>' +
       '</div>' +
-      '<div style="position:absolute;right:12px;bottom:14px;display:flex;flex-direction:column;gap:8px;z-index:10;">' +
-        '<button type="button" id="zoomIn" class="btn" style="padding:8px 14px;font-size:1.25rem;font-weight:bold;background:rgba(15,23,42,0.88);backdrop-filter:blur(6px);">+</button>' +
-        '<button type="button" id="zoomOut" class="btn" style="padding:8px 14px;font-size:1.25rem;font-weight:bold;background:rgba(15,23,42,0.88);backdrop-filter:blur(6px);">&minus;</button>' +
-        '<button type="button" id="zoomReset" class="btn" style="padding:8px 12px;font-size:1rem;background:rgba(15,23,42,0.88);backdrop-filter:blur(6px);">&#x21bb;</button>' +
+      '<div style="position:absolute;right:12px;bottom:14px;display:flex;flex-direction:column;gap:10px;z-index:20;">' +
+        '<button type="button" id="zoomIn" class="etn-zoom-btn" aria-label="Zoom in">' +
+          '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>' +
+        '</button>' +
+        '<button type="button" id="zoomOut" class="etn-zoom-btn" aria-label="Zoom out">' +
+          '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14"/></svg>' +
+        '</button>' +
+        '<button type="button" id="zoomReset" class="etn-zoom-btn" aria-label="Reset zoom">' +
+          '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>' +
+        '</button>' +
       '</div>' +
     '</div>' +
     '<p class="muted" style="font-size:0.78rem;text-align:center;margin-top:8px;">Use 2 fingers to zoom in/out and 1 finger to move the map.</p>';
@@ -1640,9 +1655,8 @@ function screenMetro(view, queryStr) {
       '</div>' +
       '<p class="muted" style="margin-bottom:12px;">Plan routes across all DMRC lines, Noida Aqua Line &amp; Gurugram Rapid Metro.</p>' +
 
-      '<!-- Open Fullscreen Map Card -->' +
       '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">' +
-        '<a href="#/metro-map" class="btn btn-primary" style="flex:1;text-align:center;">Open Metro Map (Pinch Zoom) &rarr;</a>' +
+        '<a href="#/metro-map" class="btn btn-primary" style="flex:1;text-align:center;">Open Metro Map &rarr;</a>' +
       '</div>' +
 
       '<form id="metroForm">' +
@@ -1886,4 +1900,4 @@ window.addEventListener("hashchange", route);
 window.addEventListener("DOMContentLoaded", route);
 if (document.readyState !== "loading") {
   route();
-}
+       }
