@@ -10,9 +10,15 @@ var CONFIG = {
 };
 
 /* =========================================================================
-   2. Auto-Injected Styles (Splash Screen + Border Cleanup + Crisp Zoom Btns)
+   2. Auto-Injected Styles & 3-Second White Splash Screen
    ========================================================================= */
 (function setupAppEnhancements() {
+  // Cursive font load (Dancing Script) for EasyTrackNow
+  var fontLink = document.createElement("link");
+  fontLink.rel = "stylesheet";
+  fontLink.href = "https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap";
+  document.head.appendChild(fontLink);
+
   var style = document.createElement("style");
   style.id = "etn-custom-style";
   style.textContent = "" +
@@ -28,27 +34,31 @@ var CONFIG = {
     "}" +
     ".etn-zoom-btn:active { transform: scale(0.92); background: #2563eb !important; }" +
     ".etn-zoom-btn svg { display: block !important; stroke: #ffffff !important; }" +
-    /* 3-Second Bharat Splash Screen */
+    /* 3-Second White Splash Screen */
     ".app-splash-overlay {" +
     "  position: fixed; inset: 0; z-index: 999999; display: flex; align-items: center; justify-content: center;" +
-    "  background: radial-gradient(circle at 50% 20%, rgba(255, 153, 51, 0.18) 0%, transparent 55%)," +
-    "              radial-gradient(circle at 50% 80%, rgba(19, 136, 8, 0.18) 0%, transparent 55%)," +
-    "              #090d14;" +
+    "  background: #ffffff;" +
     "  opacity: 1; visibility: visible; transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.6s;" +
     "}" +
     ".app-splash-overlay.fade-out { opacity: 0; visibility: hidden; pointer-events: none; }" +
-    ".splash-box { text-align: center; animation: splashZoom 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; }" +
-    ".splash-flag { font-size: 4rem; line-height: 1; margin-bottom: 14px; filter: drop-shadow(0 6px 16px rgba(0,0,0,0.6)); }" +
-    ".splash-text {" +
-    "  font-size: 1.18rem; font-weight: 800; letter-spacing: 0.8px; text-transform: uppercase;" +
-    "  background: linear-gradient(90deg, #ff9933 0%, #ffffff 50%, #138808 100%);" +
-    "  -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 16px;" +
+    ".splash-box { text-align: center; padding: 20px; animation: splashZoom 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; }" +
+    ".splash-brand {" +
+    "  font-family: 'Dancing Script', 'Brush Script MT', 'Segoe Script', cursive;" +
+    "  font-size: 3.2rem; font-weight: 700; line-height: 1.15; margin-bottom: 12px;" +
+    "  background: linear-gradient(135deg, #0f172a 0%, #0284c7 100%);" +
+    "  -webkit-background-clip: text; -webkit-text-fill-color: transparent;" +
     "}" +
-    ".splash-pulse-dots { display: flex; justify-content: center; gap: 8px; }" +
-    ".splash-pulse-dots span { width: 7px; height: 7px; border-radius: 50%; background: #ff9933; animation: splashDot 1s infinite alternate; }" +
-    ".splash-pulse-dots span:nth-child(2) { animation-delay: 0.2s; background: #ffffff; }" +
+    ".splash-sub {" +
+    "  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;" +
+    "  font-size: 0.95rem; font-weight: 600; color: #334155; letter-spacing: 0.4px;" +
+    "  display: inline-flex; align-items: center; justify-content: center; gap: 6px; margin-bottom: 18px;" +
+    "}" +
+    ".splash-flag-sm { font-size: 1rem; line-height: 1; }" +
+    ".splash-pulse-dots { display: flex; justify-content: center; gap: 7px; }" +
+    ".splash-pulse-dots span { width: 6px; height: 6px; border-radius: 50%; background: #ff9933; animation: splashDot 1s infinite alternate; }" +
+    ".splash-pulse-dots span:nth-child(2) { animation-delay: 0.2s; background: #0284c7; }" +
     ".splash-pulse-dots span:nth-child(3) { animation-delay: 0.4s; background: #138808; }" +
-    "@keyframes splashZoom { 0% { transform: scale(0.88); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }" +
+    "@keyframes splashZoom { 0% { transform: scale(0.9); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }" +
     "@keyframes splashDot { 0% { transform: scale(0.6); opacity: 0.3; } 100% { transform: scale(1.3); opacity: 1; } }";
   document.head.appendChild(style);
 
@@ -57,8 +67,8 @@ var CONFIG = {
   overlay.className = "app-splash-overlay";
   overlay.innerHTML = "" +
     '<div class="splash-box">' +
-      '<div class="splash-flag">🇮🇳</div>' +
-      '<div class="splash-text">Made by Indian for Bharat</div>' +
+      '<div class="splash-brand">EasyTrackNow</div>' +
+      '<div class="splash-sub">Made in India <span class="splash-flag-sm">🇮🇳</span></div>' +
       '<div class="splash-pulse-dots"><span></span><span></span><span></span></div>' +
     '</div>';
 
@@ -1900,4 +1910,4 @@ window.addEventListener("hashchange", route);
 window.addEventListener("DOMContentLoaded", route);
 if (document.readyState !== "loading") {
   route();
-       }
+}
