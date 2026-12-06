@@ -130,9 +130,9 @@ var CONFIG = {
     "}" +
     ".splash-flag-sm { font-size: 1rem; line-height: 1; }" +
     ".splash-pulse-dots { display: flex; justify-content: center; gap: 7px; }" +
-    ".splash-pulse-dots span { width: 6px; height: 6px; border-radius: 50%; background: #ff9933; animation: splashDot 1s infinite alternate; }" +
-    ".splash-pulse-dots span:nth-child(2) { animation-delay: 0.2s; background: #0ea5e9; }" +
-    ".splash-pulse-dots span:nth-child(3) { animation-delay: 0.4s; background: #138808; }" +
+    ".splash-pulse-dots span { width: 6px; height: 6px; border-radius: 50%; background: #ff0000; animation: splashDot 1s infinite alternate; }" +
+    ".splash-pulse-dots span:nth-child(2) { animation-delay: 0.2s; background: #ffff00; }" +
+    ".splash-pulse-dots span:nth-child(3) { animation-delay: 0.4s; background: #ff6b00; }" +
     "@keyframes splashZoom { 0% { transform: scale(0.9); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }" +
     "@keyframes splashDot { 0% { transform: scale(0.6); opacity: 0.3; } 100% { transform: scale(1.3); opacity: 1; } }";
   document.head.appendChild(style);
