@@ -51,7 +51,7 @@ var CONFIG = {
     "  color: #0f172a !important; background: #ffffff !important; border: 1.5px solid #cbd5e1 !important;" +
     "}" +
     ".search-bar input { background: transparent !important; border: none !important; }" +
-    ".home-heading { color: #ff6b00 !important; font-family: 'Dancing Script', cursive; }" +
+    ".home-heading { color: #ff6b00 !important; font-family: 'sans-serif'; }" +
     ".recent-card p { color: #475569 !important; }" +
     /* Metro Lines Accordion & Station Chips */
     ".metro-line-group {" +
