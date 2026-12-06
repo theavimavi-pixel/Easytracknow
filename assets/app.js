@@ -304,13 +304,6 @@ function safeDecode(str) {
   }
 }
 
-function parseHHMM(str) {
-  if (typeof str !== "string") return null;
-  var m = /^(\d{1,2}):(\d{2})$/.exec(str.trim());
-  if (!m) return null;
-  return parseInt(m[1], 10) * 60 + parseInt(m[2], 10);
-}
-
 function checkFreshness(raw) {
   var out = Object.assign({}, raw && typeof raw === "object" ? raw : {});
   var allowed = { LIVE: true, ESTIMATED: true, SCHEDULED: true, "LAST UPDATED": true, "DATA UNAVAILABLE": true };
@@ -1025,9 +1018,13 @@ function screenHome(view) {
       '</form>' +
 
       '<div class="mode-grid">' +
+        '<!-- Train Icon: Classic rail front with tracks -->' +
         '<button type="button" class="mode-tile" data-mode="train" style="background:rgba(14,165,233,0.08);border-color:rgba(14,165,233,0.25);">' +
           '<div style="color:#0ea5e9;display:flex;align-items:center;justify-content:center;margin-bottom:4px;">' +
-            '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="17" rx="4"/><path d="M5 10h14M9 6h.01M15 6h.01M8 19l-2 3m10-3 2 3M8 15h8"/></svg>' +
+            '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">' +
+              '<rect x="5" y="3" width="14" height="15" rx="3.5"/>' +
+              '<path d="M5 10h14M12 3v7M8.5 14.5h.01M15.5 14.5h.01M8 18l-2 4m10-4 2 4M7 20h10"/>' +
+            '</svg>' +
           '</div>' +
           '<span style="color:#38bdf8;font-weight:600;">Train</span>' +
         '</button>' +
@@ -1039,9 +1036,14 @@ function screenHome(view) {
           '<span style="color:#fbbf24;font-weight:600;">Bus</span>' +
         '</button>' +
 
+        '<!-- Metro Icon: Matching rail silhouette, sleeker rounded front + overhead pantograph -->' +
         '<a class="mode-tile" href="#/metro" style="background:rgba(16,185,129,0.08);border-color:rgba(16,185,129,0.25);text-decoration:none;">' +
           '<div style="color:#10b981;display:flex;align-items:center;justify-content:center;margin-bottom:4px;">' +
-            '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m3 21 18-18M7 17l-3-3m7-1-3-3m7-1-3-3m7 7-3-3m-1 11-3-3m7-1-3-3"/></svg>' +
+            '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">' +
+              '<path d="M9 2h6M12 2v2"/>' +
+              '<rect x="5" y="4" width="14" height="15" rx="6"/>' +
+              '<path d="M5.5 11h13M9 15h6M8 19l-1.5 3m9.5-3 1.5 3"/>' +
+            '</svg>' +
           '</div>' +
           '<span style="color:#34d399;font-weight:600;">Metro</span>' +
         '</a>' +
@@ -1078,7 +1080,7 @@ function screenHome(view) {
       '</nav>' +
     '</section>';
 
-  var TRAIN_ICON = '<span class="recent-icon" style="color:#0ea5e9;background:rgba(14,165,233,0.12);padding:6px;border-radius:8px;display:inline-flex;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="17" rx="5"/><path d="M5 10h14M9 6h.01M15 6h.01M8 19l-2 3m10-3 2 3M8 15h8"/></svg></span>';
+  var TRAIN_ICON = '<span class="recent-icon" style="color:#0ea5e9;background:rgba(14,165,233,0.12);padding:6px;border-radius:8px;display:inline-flex;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="15" rx="3.5"/><path d="M5 10h14M12 3v7M8.5 14.5h.01M15.5 14.5h.01M8 18l-2 4m10-4 2 4"/></svg></span>';
   var DEMO_RECENT_CARD = '<a class="recent-card" href="#/train/90001" style="border:none;"><div class="recent-title">' + TRAIN_ICON + '<strong>Train running status</strong><span class="badge b-sched">SCHEDULED</span></div><p>Current status · Next station · Delay · Route</p></a>';
 
   function paintHome() {
@@ -1470,7 +1472,7 @@ function screenTrain(view, rawId) {
 }
 
 /* =========================================================================
-   11. Pan & Zoom Engine for Metro Map
+   11. Touch Pinch-to-Zoom & Drag Engine for Metro Map
    ========================================================================= */
 function initMetroZoomViewer(containerId, layerId) {
   var container = document.getElementById(containerId);
@@ -1479,39 +1481,81 @@ function initMetroZoomViewer(containerId, layerId) {
 
   var scale = 1;
   var minScale = 0.8;
-  var maxScale = 5;
+  var maxScale = 6;
   var pointX = 0;
   var pointY = 0;
   var startX = 0;
   var startY = 0;
   var isPanning = false;
+  var initialPinchDist = null;
+  var initialScale = 1;
 
   function updateTransform() {
     layer.style.transform = "translate(" + pointX + "px, " + pointY + "px) scale(" + scale + ")";
   }
 
-  container.addEventListener("pointerdown", function (e) {
+  function getTouchDist(touches) {
+    var dx = touches[0].clientX - touches[1].clientX;
+    var dy = touches[0].clientY - touches[1].clientY;
+    return Math.hypot(dx, dy);
+  }
+
+  // Mobile Touch: 1-finger drag + 2-finger pinch zoom
+  container.addEventListener("touchstart", function (e) {
+    if (e.touches.length === 1) {
+      isPanning = true;
+      initialPinchDist = null;
+      startX = e.touches[0].clientX - pointX;
+      startY = e.touches[0].clientY - pointY;
+    } else if (e.touches.length === 2) {
+      isPanning = false;
+      initialPinchDist = getTouchDist(e.touches);
+      initialScale = scale;
+    }
+  }, { passive: false });
+
+  container.addEventListener("touchmove", function (e) {
+    e.preventDefault();
+    if (e.touches.length === 1 && isPanning) {
+      pointX = e.touches[0].clientX - startX;
+      pointY = e.touches[0].clientY - startY;
+      updateTransform();
+    } else if (e.touches.length === 2 && initialPinchDist) {
+      var curDist = getTouchDist(e.touches);
+      var ratio = curDist / initialPinchDist;
+      scale = Math.min(Math.max(minScale, initialScale * ratio), maxScale);
+      updateTransform();
+    }
+  }, { passive: false });
+
+  container.addEventListener("touchend", function (e) {
+    if (e.touches.length < 2) initialPinchDist = null;
+    if (e.touches.length === 1) {
+      isPanning = true;
+      startX = e.touches[0].clientX - pointX;
+      startY = e.touches[0].clientY - pointY;
+    } else if (e.touches.length === 0) {
+      isPanning = false;
+    }
+  });
+
+  // Desktop Mouse Drag & Wheel Zoom
+  container.addEventListener("mousedown", function (e) {
     isPanning = true;
     startX = e.clientX - pointX;
     startY = e.clientY - pointY;
-    container.setPointerCapture(e.pointerId);
   });
 
-  container.addEventListener("pointermove", function (e) {
+  window.addEventListener("mousemove", function (e) {
     if (!isPanning) return;
     pointX = e.clientX - startX;
     pointY = e.clientY - startY;
     updateTransform();
   });
 
-  function stopPan(e) {
-    if (isPanning) {
-      isPanning = false;
-      try { container.releasePointerCapture(e.pointerId); } catch (_) {}
-    }
-  }
-  container.addEventListener("pointerup", stopPan);
-  container.addEventListener("pointercancel", stopPan);
+  window.addEventListener("mouseup", function () {
+    isPanning = false;
+  });
 
   container.addEventListener("wheel", function (e) {
     e.preventDefault();
@@ -1526,13 +1570,13 @@ function initMetroZoomViewer(containerId, layerId) {
 
   if (inBtn) {
     inBtn.onclick = function () {
-      scale = Math.min(scale + 0.4, maxScale);
+      scale = Math.min(scale + 0.5, maxScale);
       updateTransform();
     };
   }
   if (outBtn) {
     outBtn.onclick = function () {
-      scale = Math.max(scale - 0.4, minScale);
+      scale = Math.max(scale - 0.5, minScale);
       if (scale <= 1) { pointX = 0; pointY = 0; }
       updateTransform();
     };
@@ -1548,7 +1592,36 @@ function initMetroZoomViewer(containerId, layerId) {
 }
 
 /* =========================================================================
-   12. Screen: Metro (Replaced with Pan/Zoom Official Map)
+   12. Screen: Dedicated Fullscreen Metro Map Page (#/metro-map)
+   ========================================================================= */
+function screenMetroMap(view) {
+  document.title = "Delhi Metro Full Map — Easy Track Now";
+
+  view.innerHTML =
+    '<div class="row-between" style="margin-bottom:10px;">' +
+      '<a href="#/metro" class="btn" style="padding:6px 12px;">&larr; Back</a>' +
+      '<strong style="font-size:1rem;">Delhi Metro Network Map</strong>' +
+      '<span class="badge b-live">PINCH ZOOM</span>' +
+    '</div>' +
+    '<div id="metroViewerBox" style="position:relative;width:100%;height:calc(100vh - 150px);min-height:480px;background:#0d1016;border-radius:14px;overflow:hidden;touch-action:none;user-select:none;">' +
+      '<div style="width:100%;height:100%;cursor:grab;position:relative;overflow:hidden;">' +
+        '<div id="metroZoomLayer" style="position:absolute;top:0;left:0;width:100%;height:100%;transform-origin:center center;display:flex;align-items:center;justify-content:center;">' +
+          '<img src="assets/dmrc-map-official.png" alt="DMRC Delhi Metro Network Map" style="width:100%;height:auto;max-width:none;display:block;pointer-events:none;" />' +
+        '</div>' +
+      '</div>' +
+      '<div style="position:absolute;right:12px;bottom:14px;display:flex;flex-direction:column;gap:8px;z-index:10;">' +
+        '<button type="button" id="zoomIn" class="btn" style="padding:8px 14px;font-size:1.25rem;font-weight:bold;background:rgba(15,23,42,0.88);backdrop-filter:blur(6px);">+</button>' +
+        '<button type="button" id="zoomOut" class="btn" style="padding:8px 14px;font-size:1.25rem;font-weight:bold;background:rgba(15,23,42,0.88);backdrop-filter:blur(6px);">&minus;</button>' +
+        '<button type="button" id="zoomReset" class="btn" style="padding:8px 12px;font-size:1rem;background:rgba(15,23,42,0.88);backdrop-filter:blur(6px);">&#x21bb;</button>' +
+      '</div>' +
+    '</div>' +
+    '<p class="muted" style="font-size:0.78rem;text-align:center;margin-top:8px;">Use 2 fingers to zoom in/out and 1 finger to move the map.</p>';
+
+  initMetroZoomViewer("metroViewerBox", "metroZoomLayer");
+}
+
+/* =========================================================================
+   13. Screen: Metro Planner
    ========================================================================= */
 function screenMetro(view, queryStr) {
   document.title = "Delhi Metro Map & Planner — Easy Track Now";
@@ -1562,30 +1635,17 @@ function screenMetro(view, queryStr) {
   view.innerHTML =
     '<div class="card">' +
       '<div class="row-between" style="margin-bottom:6px;">' +
-        '<h1 style="font-size:1.15rem;">Delhi-NCR Metro Map &amp; Planner</h1>' +
-        '<span class="badge b-live">OFFICIAL MAP</span>' +
+        '<h1 style="font-size:1.15rem;">Delhi-NCR Metro Planner</h1>' +
+        '<span class="badge b-live">303 STATIONS</span>' +
       '</div>' +
-      '<p class="muted" style="margin-bottom:10px;">Pinch/drag to pan or use +/- buttons to zoom into any station or corridor.</p>' +
-      
-      '<!-- Interactive Pan & Zoom Map Viewport -->' +
-      '<div id="metroViewerBox" style="position:relative;width:100%;height:460px;background:#0d1016;border-radius:12px;overflow:hidden;touch-action:none;user-select:none;">' +
-        '<div style="width:100%;height:100%;cursor:grab;position:relative;overflow:hidden;">' +
-          '<div id="metroZoomLayer" style="position:absolute;top:0;left:0;width:100%;height:100%;transform-origin:0 0;display:flex;align-items:center;justify-content:center;">' +
-            '<img src="assets/dmrc-map-official.png" alt="DMRC Delhi Metro Network Map" style="min-width:850px;width:100%;height:auto;display:block;pointer-events:none;" />' +
-          '</div>' +
-        '</div>' +
-        '<div style="position:absolute;right:12px;bottom:12px;display:flex;flex-direction:column;gap:8px;z-index:10;">' +
-          '<button type="button" id="zoomIn" class="btn" style="padding:6px 12px;font-size:1.2rem;font-weight:bold;background:rgba(20,25,35,0.85);backdrop-filter:blur(6px);">+</button>' +
-          '<button type="button" id="zoomOut" class="btn" style="padding:6px 12px;font-size:1.2rem;font-weight:bold;background:rgba(20,25,35,0.85);backdrop-filter:blur(6px);">&minus;</button>' +
-          '<button type="button" id="zoomReset" class="btn" style="padding:6px 12px;font-size:1rem;background:rgba(20,25,35,0.85);backdrop-filter:blur(6px);">&#x21bb;</button>' +
-        '</div>' +
-      '</div>' +
-      
-      '<div class="metro-map-actions" style="margin-top:10px;display:flex;gap:8px;">' +
-        '<a class="btn" href="https://new.delhimetrorail.com/en/network_map" target="_blank" rel="noopener noreferrer">Official DMRC Map Portal &#8599;</a>' +
+      '<p class="muted" style="margin-bottom:12px;">Plan routes across all DMRC lines, Noida Aqua Line &amp; Gurugram Rapid Metro.</p>' +
+
+      '<!-- Open Fullscreen Map Card -->' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">' +
+        '<a href="#/metro-map" class="btn btn-primary" style="flex:1;text-align:center;">Open Metro Map (Pinch Zoom) &rarr;</a>' +
       '</div>' +
 
-      '<form id="metroForm" style="margin-top:14px;">' +
+      '<form id="metroForm">' +
         stationPickerHtml("mFrom", "From station") +
         stationPickerHtml("mTo", "To station") +
         '<button type="submit" class="btn btn-primary" style="width:100%;">Find route</button>' +
@@ -1601,8 +1661,6 @@ function screenMetro(view, queryStr) {
       '<div id="metroLineDirectory" class="metro-line-directory"></div>' +
       '<p class="muted" style="font-size:0.74rem;margin-top:10px;">Network scope: 416 km / 303 stations (DMRC + NMRC Aqua + Gurugram Rapid Metro).</p>' +
     '</section>';
-
-  initMetroZoomViewer("metroViewerBox", "metroZoomLayer");
 
   var pFrom = makeStationPicker("mFrom");
   var pTo = makeStationPicker("mTo");
@@ -1726,7 +1784,7 @@ function screenMetro(view, queryStr) {
 }
 
 /* =========================================================================
-   13. Screen: Saved & Info
+   14. Screen: Saved & Info
    ========================================================================= */
 function screenSaved(view) {
   document.title = "Saved — Easy Track Now";
@@ -1769,7 +1827,7 @@ function screenInfo(view) {
 }
 
 /* =========================================================================
-   14. Hash Router & Startup
+   15. Hash Router & Startup
    ========================================================================= */
 function highlightTab(tabName) {
   document.querySelectorAll(".tabs a").forEach(function (a) {
@@ -1809,6 +1867,9 @@ function route() {
   } else if (pathPart === "/metro" || pathPart === "/metro/") {
     highlightTab("metro");
     screenMetro(view, queryPart);
+  } else if (pathPart === "/metro-map") {
+    highlightTab("metro");
+    screenMetroMap(view);
   } else if (pathPart === "/saved") {
     highlightTab("saved");
     screenSaved(view);
