@@ -120,7 +120,7 @@ var CONFIG = {
     ".splash-brand {" +
     "  font-family: 'Dancing Script', 'Brush Script MT', 'Segoe Script', cursive;" +
     "  font-size: 3.3rem; font-weight: 700; line-height: 1.15; margin-bottom: 12px;" +
-    "  color: #0099ff !important; -webkit-text-fill-color: #0ea5e9 !important;" +
+    "  color: #ff6b00 !important; -webkit-text-fill-color: #0ea5e9 !important;" +
     "  text-shadow: 0 2px 14px rgba(14, 165, 233, 0.35) !important;" +
     "}" +
     ".splash-sub {" +
