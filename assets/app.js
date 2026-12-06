@@ -1282,7 +1282,7 @@
         if (!note || !rec) return; // user already navigated away
         var live = State.mode === "LIVE";
         note.textContent = live
-                   ? "Your trusted partner for tracking. "<br>" ANYTIME, ANYWHERE, ANYTHING."
+                           note.innerHTML = "Your trusted partner for tracking.<br>ANYTIME, ANYWHERE, ANYTHING.";
 
         var recents = Store.getRecent().filter(function (r) {
           return r && typeof r.href === "string" && r.href.indexOf("#") === 0 && typeof r.label === "string";
