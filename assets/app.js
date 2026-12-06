@@ -10,7 +10,7 @@ var CONFIG = {
 };
 
 /* =========================================================================
-   2. Auto-Injected Styles & 3-Second White Splash Screen
+   2. Auto-Injected Styles & 3-Second Adaptive Splash Screen
    ========================================================================= */
 (function setupAppEnhancements() {
   // Cursive font load (Dancing Script) for EasyTrackNow
@@ -22,8 +22,18 @@ var CONFIG = {
   var style = document.createElement("style");
   style.id = "etn-custom-style";
   style.textContent = "" +
-    /* Remove main page borders */
+    /* Force clean white background for the main app */
+    "html, body, #view, .home-panel {" +
+    "  background: #ffffff !important; background-color: #ffffff !important; color: #0f172a !important;" +
+    "}" +
+    ".card, .card-link, .recent-card, .search-bar, .home-nav, .tabs {" +
+    "  background: #f8fafc !important; color: #0f172a !important;" +
+    "}" +
     ".home-panel, .search-bar, .recent-card { border: none !important; box-shadow: none !important; outline: none !important; }" +
+    ".muted { color: #475569 !important; }" +
+    ".search-bar input, .sp-input, .metro-search-input { color: #0f172a !important; background: transparent !important; }" +
+    ".home-heading strong, .section-title, .recent-title strong, h1, h2, strong { color: #0f172a !important; }" +
+    ".recent-card p { color: #475569 !important; }" +
     /* Crisp high-contrast Map Zoom Buttons */
     ".etn-zoom-btn {" +
     "  width: 44px !important; height: 44px !important; min-width: 44px !important; min-height: 44px !important;" +
@@ -34,10 +44,10 @@ var CONFIG = {
     "}" +
     ".etn-zoom-btn:active { transform: scale(0.92); background: #2563eb !important; }" +
     ".etn-zoom-btn svg { display: block !important; stroke: #ffffff !important; }" +
-    /* 3-Second White Splash Screen */
+    /* 3-Second Splash Screen (Light Mode Default) */
     ".app-splash-overlay {" +
     "  position: fixed; inset: 0; z-index: 999999; display: flex; align-items: center; justify-content: center;" +
-    "  background: #ffffff;" +
+    "  background: #ffffff !important;" +
     "  opacity: 1; visibility: visible; transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.6s;" +
     "}" +
     ".app-splash-overlay.fade-out { opacity: 0; visibility: hidden; pointer-events: none; }" +
@@ -58,6 +68,18 @@ var CONFIG = {
     ".splash-pulse-dots span { width: 6px; height: 6px; border-radius: 50%; background: #ff9933; animation: splashDot 1s infinite alternate; }" +
     ".splash-pulse-dots span:nth-child(2) { animation-delay: 0.2s; background: #0284c7; }" +
     ".splash-pulse-dots span:nth-child(3) { animation-delay: 0.4s; background: #138808; }" +
+    /* Dark Mode Splash Screen Glow */
+    "@media (prefers-color-scheme: dark) {" +
+    "  .app-splash-overlay {" +
+    "    background: radial-gradient(circle at 50% 35%, rgba(56, 189, 248, 0.22) 0%, transparent 60%), #090d14 !important;" +
+    "  }" +
+    "  .splash-brand {" +
+    "    background: linear-gradient(135deg, #ffffff 0%, #38bdf8 55%, #818cf8 100%) !important;" +
+    "    -webkit-background-clip: text !important; -webkit-text-fill-color: transparent !important;" +
+    "    filter: drop-shadow(0 0 18px rgba(56, 189, 248, 0.55));" +
+    "  }" +
+    "  .splash-sub { color: #e2e8f0 !important; }" +
+    "}" +
     "@keyframes splashZoom { 0% { transform: scale(0.9); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }" +
     "@keyframes splashDot { 0% { transform: scale(0.6); opacity: 0.3; } 100% { transform: scale(1.3); opacity: 1; } }";
   document.head.appendChild(style);
@@ -1035,46 +1057,46 @@ function screenHome(view) {
       '</div>' +
 
       '<form id="searchForm" class="search-bar" autocomplete="off">' +
-        '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>' +
+        '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>' +
         '<input id="q" type="search" placeholder="Search train, bus, metro, flight..." value="' + esc(State.lastQuery) + '" aria-label="Search transport" />' +
         '<button id="go" type="submit" class="search-submit" aria-label="Search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m5 12 14 0M13 6l6 6-6 6"/></svg></button>' +
       '</form>' +
 
       '<div class="mode-grid">' +
         '<!-- Train Icon: Split windshield -->' +
-        '<button type="button" class="mode-tile" data-mode="train" style="background:rgba(14,165,233,0.08);border-color:rgba(14,165,233,0.25);">' +
-          '<div style="color:#0ea5e9;display:flex;align-items:center;justify-content:center;margin-bottom:4px;">' +
+        '<button type="button" class="mode-tile" data-mode="train" style="background:rgba(14,165,233,0.1);border-color:rgba(14,165,233,0.25);">' +
+          '<div style="color:#0284c7;display:flex;align-items:center;justify-content:center;margin-bottom:4px;">' +
             '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">' +
               '<rect x="5" y="3" width="14" height="15" rx="3.5"/>' +
               '<path d="M5 10h14M12 3v7M8.5 14.5h.01M15.5 14.5h.01M8 18l-2 4m10-4 2 4M7 20h10"/>' +
             '</svg>' +
           '</div>' +
-          '<span style="color:#38bdf8;font-weight:600;">Train</span>' +
+          '<span style="color:#0369a1;font-weight:600;">Train</span>' +
         '</button>' +
 
-        '<button type="button" class="mode-tile" data-mode="bus" style="background:rgba(245,158,11,0.08);border-color:rgba(245,158,11,0.25);">' +
-          '<div style="color:#f59e0b;display:flex;align-items:center;justify-content:center;margin-bottom:4px;">' +
+        '<button type="button" class="mode-tile" data-mode="bus" style="background:rgba(245,158,11,0.1);border-color:rgba(245,158,11,0.25);">' +
+          '<div style="color:#d97706;display:flex;align-items:center;justify-content:center;margin-bottom:4px;">' +
             '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="16" rx="3"/><path d="M3 10h18M7 19v2m10-2v2M7 14h.01M17 14h.01"/><path d="M7 6h10"/></svg>' +
           '</div>' +
-          '<span style="color:#fbbf24;font-weight:600;">Bus</span>' +
+          '<span style="color:#b45309;font-weight:600;">Bus</span>' +
         '</button>' +
 
         '<!-- Metro Icon: Same shape as Train, single windshield (no center division) -->' +
-        '<a class="mode-tile" href="#/metro" style="background:rgba(16,185,129,0.08);border-color:rgba(16,185,129,0.25);text-decoration:none;">' +
-          '<div style="color:#10b981;display:flex;align-items:center;justify-content:center;margin-bottom:4px;">' +
+        '<a class="mode-tile" href="#/metro" style="background:rgba(16,185,129,0.1);border-color:rgba(16,185,129,0.25);text-decoration:none;">' +
+          '<div style="color:#059669;display:flex;align-items:center;justify-content:center;margin-bottom:4px;">' +
             '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">' +
               '<rect x="5" y="3" width="14" height="15" rx="3.5"/>' +
               '<path d="M5 10h14M8.5 14.5h.01M15.5 14.5h.01M8 18l-2 4m10-4 2 4M7 20h10"/>' +
             '</svg>' +
           '</div>' +
-          '<span style="color:#34d399;font-weight:600;">Metro</span>' +
+          '<span style="color:#047857;font-weight:600;">Metro</span>' +
         '</a>' +
 
-        '<button type="button" class="mode-tile" data-mode="flight" style="background:rgba(139,92,246,0.08);border-color:rgba(139,92,246,0.25);">' +
-          '<div style="color:#8b5cf6;display:flex;align-items:center;justify-content:center;margin-bottom:4px;">' +
+        '<button type="button" class="mode-tile" data-mode="flight" style="background:rgba(139,92,246,0.1);border-color:rgba(139,92,246,0.25);">' +
+          '<div style="color:#7c3aed;display:flex;align-items:center;justify-content:center;margin-bottom:4px;">' +
             '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m2 16 8-4-5-8 2-1 8 7 5-2c2-1 3 1 1 3l-7 5-2 6-2 1v-6l-6 1z"/></svg>' +
           '</div>' +
-          '<span style="color:#a78bfa;font-weight:600;">Flight</span>' +
+          '<span style="color:#6d28d9;font-weight:600;">Flight</span>' +
         '</button>' +
       '</div>' +
 
@@ -1084,7 +1106,7 @@ function screenHome(view) {
 
       '<a class="recent-card" href="#/metro">' +
         '<div class="recent-title">' +
-          '<span class="recent-icon" style="color:#10b981;background:rgba(16,185,129,0.12);padding:6px;border-radius:8px;display:inline-flex;">' +
+          '<span class="recent-icon" style="color:#059669;background:rgba(16,185,129,0.12);padding:6px;border-radius:8px;display:inline-flex;">' +
             '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>' +
           '</span>' +
           '<strong>Nearby transport</strong>' +
@@ -1095,14 +1117,14 @@ function screenHome(view) {
       '<p id="modeNote" class="home-disclaimer">&nbsp;</p>' +
 
       '<nav class="home-nav" aria-label="Home navigation">' +
-        '<a href="#/" aria-label="Home" style="color:#38bdf8;"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><path d="M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>' +
-        '<a href="#/metro" aria-label="Map" style="color:#10b981;"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"/></svg></a>' +
-        '<a href="#/saved" aria-label="Saved" style="color:#f59e0b;"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></a>' +
-        '<a href="#/info" aria-label="Profile" style="color:#a855f7;"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></a>' +
+        '<a href="#/" aria-label="Home" style="color:#0284c7;"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><path d="M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>' +
+        '<a href="#/metro" aria-label="Map" style="color:#059669;"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"/></svg></a>' +
+        '<a href="#/saved" aria-label="Saved" style="color:#d97706;"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></a>' +
+        '<a href="#/info" aria-label="Profile" style="color:#7c3aed;"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></a>' +
       '</nav>' +
     '</section>';
 
-  var TRAIN_ICON = '<span class="recent-icon" style="color:#0ea5e9;background:rgba(14,165,233,0.12);padding:6px;border-radius:8px;display:inline-flex;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="15" rx="3.5"/><path d="M5 10h14M12 3v7M8.5 14.5h.01M15.5 14.5h.01M8 18l-2 4m10-4 2 4"/></svg></span>';
+  var TRAIN_ICON = '<span class="recent-icon" style="color:#0284c7;background:rgba(14,165,233,0.12);padding:6px;border-radius:8px;display:inline-flex;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="15" rx="3.5"/><path d="M5 10h14M12 3v7M8.5 14.5h.01M15.5 14.5h.01M8 18l-2 4m10-4 2 4"/></svg></span>';
   var DEMO_RECENT_CARD = '<a class="recent-card" href="#/train/90001"><div class="recent-title">' + TRAIN_ICON + '<strong>Train running status</strong><span class="badge b-sched">SCHEDULED</span></div><p>Current status · Next station · Delay · Route</p></a>';
 
   function paintHome() {
@@ -1394,10 +1416,7 @@ function screenTrain(view, rawId) {
         (rows.length
           ? '<ol class="stops">' + stopsHtml + '</ol>'
           : '<p class="muted">No stop list is available for this train right now.</p>') +
-      '</div>' +
-      (isProvider
-        ? '<p class="src-credit">Live data: RailRadar, an independent service using crowdsourced GPS from passengers on board. Positions can lag or be unavailable. Not affiliated with Indian Railways.</p>'
-        : '');
+      '</div>';
 
     var saveBtn = document.getElementById("saveTrain");
     if (saveBtn) {
@@ -1845,8 +1864,7 @@ function screenInfo(view) {
     '<div class="card">' +
       '<h1 style="font-size:1.15rem;margin-bottom:8px;">About Easy Track Now</h1>' +
       '<p class="muted" style="margin-bottom:10px;">Track trains, plan Delhi Metro interchanges, and keep your favorite routes handy even on slow connections.</p>' +
-      '<p class="muted" style="margin-bottom:10px;"><strong>Status labels:</strong> LIVE labels are reserved for timestamped provider data. LAST UPDATED means the position report is older than ' + CONFIG.LIVE_MAX_MIN + ' minutes. Demo schedules are not live train positions.</p>' +
-      '<p class="muted"><strong>Live train data:</strong> provided by RailRadar, an independent service that combines crowdsourced GPS from passengers on board. It can lag or be unavailable and is not affiliated with Indian Railways. Delhi-NCR Metro map &amp; planner updated for Dec 2026 (303 network stations).</p>' +
+      '<p class="muted"><strong>Status labels:</strong> LIVE labels are reserved for timestamped provider data. LAST UPDATED means the position report is older than ' + CONFIG.LIVE_MAX_MIN + ' minutes. Demo schedules are not live train positions.</p>' +
     '</div>';
 }
 
