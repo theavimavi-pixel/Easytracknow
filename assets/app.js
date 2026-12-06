@@ -1282,7 +1282,7 @@
         if (!note || !rec) return; // user already navigated away
         var live = State.mode === "LIVE";
         note.textContent = live
-          ? "Your trusted partner for tracking".\n "Anytime, Anywhere, Anything.";
+          ? "Your trusted partner for tracking Anything, Anywhere, Anytime.";
           : "Sample data only. Add a RailRadar API key on the server to enable live train tracking.";
 
         var recents = Store.getRecent().filter(function (r) {
